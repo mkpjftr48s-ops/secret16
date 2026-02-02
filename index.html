@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="My Dearest Mama">
+    <meta name="theme-color" content="#ff6b9d">
+    <title>My Dearest Mama</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 25%, #ffa8c5 50%, #ffc2d1 75%, #ffe0e6 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #7a003d;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            z-index: 100;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 3rem;
+            color: #d5006d;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: #7a003d;
+            font-weight: 600;
+        }
+        
+        .button-area {
+            position: relative;
+            height: 280px;
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #ffffff;
+            border: 2px solid #cccccc;
+            border-radius: 0;
+            overflow: visible;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .button-area::before {
+            content: '';
+            position: absolute;
+            top: -70px;
+            left: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+
+            border-left: 300px solid transparent;
+            border-right: 300px solid transparent;
+            border-top: 70px solid #ff69b4;
+            margin: 0 auto;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2), inset -4px 2px 8px rgba(255, 255, 255, 0.4), inset 4px 2px 8px rgba(255, 255, 255, 0.4);
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 5;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+        
+        .button-area.opening::before {
+            transform: rotateX(-120deg) translateZ(10px);
+            transform-origin: top center;
+        }
+        
+        .button-area.opening {
+            transform: perspective(1500px) rotateX(20deg) translateZ(5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        
+        .button-area::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 100%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #ffffff, transparent);
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .button {
+            position: absolute;
+            padding: 16px 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+            font-family: 'Arial', sans-serif;
+            z-index: 50;
+        }
+        
+        .button-yes {
+            background: linear-gradient(135deg, #ff4d8d, #ff2e7a);
+            color: white;
+            left: 20%;
+            top: 30%;
+            animation: moveButton 6s ease-in-out infinite;
+        }
+        
+        .button-yes:active {
+            transform: scale(0.95);
+        }
+        
+        .button-no {
+            background: linear-gradient(135deg, #6a89cc, #4a69bd);
+            color: white;
+            right: 20%;
+            top: 55%;
+            pointer-events: none;
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 141, 0.4);
+            font-size: 24px;
+            animation: float 6s infinite ease-in;
+        }
+        
+        .balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 60px;
+            border-radius: 50% 50% 50% 40%;
+            bottom: -100px;
+            animation: floatBalloon 12s linear infinite;
+        }
+        
+        .balloon::before {
+            content: '';
+            position: absolute;
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon-pink {
+            background: linear-gradient(135deg, #ff6b9d, #ff4d8d);
+        }
+        
+        .balloon-red {
+            background: linear-gradient(135deg, #ff4d8d, #e60039);
+        }
+        
+        .balloon-purple {
+            background: linear-gradient(135deg, #c56cf0, #8a4dff);
+        }
+        
+        .balloon-gold {
+            background: linear-gradient(135deg, #ffd166, #ffb142);
+        }
+        
+        .message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3ntent: center;
+            z-index: 200;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .message.show {
+            display: flex;
+        }
+        
+        .corner-images {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 199;
+        }
+        
+        .corner-image {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid #ff6b9d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .corner-image-tl {
+            top: 20px;
+            left: 20px;
+        }
+        
+        .corner-image-bl {
+            bottom: 20px;
+            left: 20px;
+        }
+        
+        .corner-image-tr {
+            top: 20px;
+            right: 20px;
+        }
+        
+        .corner-image-br {
+            bottom: 20px;
+            right: 20px;
+        }
+        
+        .message-box {
+            background: linear-gradient(135deg, #fff5f8, #ffe0e6);
+            padding: 30px;
+            border-radius: 3px;
+            max-width: 500px;
+            width: 100%;
+            color: #7a003d;
+            font-size: 1rem;
+            line-height: 1.8;
+            border: 4px solid #ff6b9d;
+            box-shadow: 0 10px 40px rgba(213, 0, 109, 0.3);
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.6s ease-out 0.4s both;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(to bottom, #ffd1dc 0%, #fff5f8 100%);
+            border: 3px solid #ff6b9d;
+            border-bottom: none;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.5);
+            animation: flapOpen 0.8s ease-out;
+            transform-origin: top center;
+            z-index: 10;
+        }
+        
+        @keyframes flapOpen {
+            0% {
+                transform: rotateX(0deg) scaleY(1);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: rotateX(-85deg) scaleY(1);
+                opacity: 0.9;
+            }
+        }
+        
+        .message-box::after {
+            content: '💖';
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.4;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(80px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes moveButton {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, 15px); }
+            50% { transform: translate(-15px, 25px); }
+            75% { transform: translate(25px, -10px); }
+        }
+        
+        @keyframes celebrate {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        .button-no {
+            animation: moveButton 4s ease-in-out infinite;
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .button {
+                padding: 14px 30px;
+                font-size: 1.2rem;
+            }
+            
+            .button-area {
+                height: 240px;
+            }
+            
+            .message-box {
+                padding: 20px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="heartsContainer"></div>
+    <div class="balloons" id="balloonsContainer"></div>
+    
+    <div class="container">
+        <h1>💕 Will You Be My Valentine? 💕</h1>
+        <p class="subtitle">Try to catch the YES! 😘</p>
+        
+        <div class="button-area">
+            <button class="button button-yes" id="btnYes">YES 💖</button>
+            <button class="button button-no" id="btnNo">NO</button>
+        </div>
+    </div>
+    
+    <div class="message" id="message">
+        <div class="corner-images" id="cornerImages"></div>
+        <div class="message-box" id="messageBox">
+            <button class="close-btn" onclick="closeMessage()">✕</button>
+            <div id="letterContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const letter = `<p><strong>my dearest mama</strong></p>
+
+<p>theres so much i wanna say but i dont even know where to start i love you so much more than words can say i really want to marry you someday and spend my life making you happy youre honestly the best girl ive ever known and i hope you feel the same way about me</p>
+
+<p>i want us to be forever mama im really sorry for all the mistakes i made i know ive hurt you sometimes and i never wanted that please know that i love you so much and i dont wanna lose you</p>
+
+<p>i hope you understand that im trying to be better i know you give me hints and signs and i was just too stupid to see them sometimes my fault i know but i promise im gonna change just yk ykwim when i do i hope you still believe in me</p>
+
+<p>i know you love when i try to change a little and i really do try even if i mess up i want you to know im still trying my best i wanna be the guy you deserve the guy who makes you smile and keeps you happy</p>
+
+<p>i love you so much and i wanna do better every day for us please stay with me mama i need you more than ever</p>
+
+<p><strong>remember all the times we sat and hung out together</strong> like on homecoming when we sat and hung out together or that time at disney when we were walking around and i kept teasing you you think i forget huh</p>
+
+<p>i went to your house that one time just to see you and your mom put a camera nowhehe silly mama i miss those moments so much and i cant wait to make more memories with you</p>
+
+<p>i really miss holding your hand talking to you late at night and just being with you even when were not together i think about you all the time you make my world brighter mama</p>
+
+<p>i know sometimes i dont say it enough but i really do love you from the bottom of my heart its really hard for us you know were in high school now and doing long-distance is so tough sometimes i just wanna hold your hand at night yk yeah you know what i mean i think you get it</p>
+
+<p>its not easy being so far apart but i believe in us i believe that we can get through anything as long as were together</p>
+
+<p>i promise to work on myself to be better for you and to make you proud every time i think about our future i get excited because i want you to be my forever i wanna give you everything you deserve all the love and happiness in the world</p>
+
+<p>i think about how much ive learned from you mama youve always been so strong even when things are hard youve shown me how to be caring and patient how to love genuinely</p>
+
+<p>i want to be like that for you someone you can trust and rely on no matter what i know im not perfect but every day i try to become better not just for myself but for us</p>
+
+<p>sometimes i wonder if you realize how much you mean to me youre not just my girl youre my best friend my partner my everything</p>
+
+<p>i want you to be proud of me to see that im trying my best to be the person you deserve i want to grow with you learn with you and build something real and lasting</p>
+
+<p>i know were young but in my heart i know that what we have is special i want to protect it and make sure it lasts forever</p>
+
+<p>and mama i gotta say something for valentines day i know i didnt ask you or plan anything but i made you a little something i know its not much but i hope you know how much you mean to me i value my relationship forever mama</p>
+
+<p>i know its silly to add that quote but yes thats from juice wrld baby its true i really do want us to stay like this always</p>
+
+<p>also i wanna say that i know i messed up with the thing you wrote me for valentines i know i didnt ask you but yes mama that was a big mistake</p>
+
+<p>mama i just i dont know im kinda lost sometimes but i dont wanna lose you im idm if i mess up i just wanna be better for us</p>
+
+<p>i love you so much and i wanna make things right please dont forget how much i love you even when i mess up it doesnt change how i feel inside youre my everything mama</p>
+
+<p>i want to grow old with you share all the good times and the bad and be there for you no matter what i hope you feel the same way because i really do want us to be together forever</p>
+
+<p>i cant wait to see you again to hold you tight and tell you all of this in person you mean everything to me and im willing to do anything to make you happy</p>
+
+<p>just stay patient with me mama i promise ill change ill love you more each day and ill never let go of us</p>
+
+<p>thank you for always being there for me for your love your patience and for believing in us i know were young but i believe in what we have i believe in you and i believe that were meant to be</p>
+
+<p>i promise to never take you for granted and to always cherish you no matter what forever and always</p>
+
+<p>i know this letter isnt enough mama but yes mama i have so many days i wasted them from playing and talking to you mama but i hope you understand that im trying mama</p>
+
+<p><strong>i love you so much mama</strong></p>
+
+<p><strong>from your baby 💕💖💕</strong></p>`;
+        
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        function createBalloons() {
+            const container = document.getElementById('balloonsContainer');
+            const colors = ['balloon-pink', 'balloon-red', 'balloon-purple', 'balloon-gold'];
+            
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = `balloon ${colors[Math.floor(Math.random() * colors.length)]}`;
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.animationDuration = (Math.random() * 6 + 12) + 's';
+                balloon.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(balloon);
+            }
+        }
+        
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const messageDiv = document.getElementById('message');
+        const letterContent = document.getElementById('letterContent');
+        const buttonArea = document.querySelector('.button-area');
+        let letterShown = false;
+        
+        btnYes.addEventListener('click', function() {
+            if (!letterShown) {
+                letterShown = true;
+                
+                // Add opening animation to button area
+                buttonArea.classList.add('opening');
+                
+                // Delay showing the message to sync with animation
+                setTimeout(() => {
+                    letterContent.innerHTML = letter;
+                    messageDiv.classList.add('show');
+                    
+                    // Add corner images
+                    const cornerImages = document.getElementById('cornerImages');
+                    const images = [
+                        { src: 'unnamed (4).jpg', class: 'corner-image-tl' },
+                        { src: 'unnamed (3).jpg', class: 'corner-image-bl' },
+                        { src: 'unnamed (2).jpg', class: 'corner-image-tr' },
+                        { src: 'unnamed (1).jpg', class: 'corner-image-br' }
+                    ];
+                    
+                    images.forEach(img => {
+                        const imgElement = document.createElement('img');
+                        imgElement.src = img.src;
+                        imgElement.className = `corner-image ${img.class}`;
+                        imgElement.alt = 'memory';
+                        cornerImages.appendChild(imgElement);
+                    });
+                    
+                    createCelebration();
+                }, 400);
+            }
+        });
+        
+        function createCelebration() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 1 + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        function closeMessage() {
+            messageDiv.classList.remove('show');
+            letterShown = false;
+            const cornerImages = document.getElementById('cornerImages');
+            cornerImages.innerHTML = '';
+        }
+        
+        messageDiv.addEventListener('click', function(e) {
+            if (e.target === messageDiv) {
+                closeMessage();
+            }
+        });
+        
+        createHearts();
+        createBalloons();
+    </script>
+</body>
+</html>
